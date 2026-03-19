@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SCΛRΞD - Documents</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top, #020617, #000);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    letter-spacing: 3px;
+    background: #020617;
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+/* MENU */
+.container {
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+}
+
+/* BOUTONS GAMING */
+.btn {
+    display: inline-block;
+    margin: 15px;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background: transparent;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #38bdf8;
+}
+
+.btn:hover {
+    background: #38bdf8;
+    color: black;
+    box-shadow: 0 0 25px #38bdf8;
+    transform: scale(1.05);
+}
+
+/* VIEWER */
+.viewer {
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+iframe {
+    width: 90%;
+    height: 600px;
+    border: none;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+/* TOP BUTTONS */
+.top-buttons {
+    margin-top: 20px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<!-- Police gaming -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header>SCΛRΞD SNIPER</header>
+
+<!-- MENU -->
+<div class="container" id="menu">
+    <h2>📂 Sélectionne un document</h2>
+
+    <div class="btn" onclick="openDoc('cv')">📄 CV</div>
+    <div class="btn" onclick="openDoc('lettre')">✉️ Lettre</div>
+</div>
+
+<!-- VIEWER -->
+<div class="viewer" id="viewer">
+
+    <div class="top-buttons">
+        <button class="btn" onclick="goBack()">⬅ Retour</button>
+        <a id="downloadBtn" class="btn" download>⬇ Télécharger</a>
+    </div>
+
+    <iframe id="pdfViewer"></iframe>
+</div>
+
+<script>
+function openDoc(type) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("viewer").style.display = "block";
+
+    let file = "";
+
+    if (type === "cv") {
+        file = "CV.pdf";
+    } else {
+        file = "lettre.pdf";
+    }
+
+    document.getElementById("pdfViewer").src = file;
+    document.getElementById("downloadBtn").href = file;
+}
+
+function goBack() {
+    document.getElementById("viewer").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+}
+</script>
+
+</body>
+</html>
